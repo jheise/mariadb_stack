@@ -1,0 +1,19 @@
+services:
+  mariadb:
+    image: "mariadb:latest"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "1m"
+        max-file: "5"
+    restart: unless-stopped
+    volumes:
+      - /var/lib/mysql:/var/lib/mysql
+      - /var/docker/mariadb/conf:/etc/mysql
+    ports:
+       - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: "${ROOT_PASSWORD}"
+      MYSQL_DATABASE: "${DB}"
+      MYSQL_USER: "${USER}"
+      MYSQL_PASSWORD: "${PASSWORD}"
